@@ -5,8 +5,13 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 from unittest.mock import MagicMock, patch
-import app as week5_app
+import importlib.util
+from pathlib import Path
 
+_app_path = Path(__file__).resolve().parents[1] / "app.py"
+_spec = importlib.util.spec_from_file_location("app", _app_path)
+week5_app = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(week5_app)
 
 def test_health_returns_sha(monkeypatch):
     monkeypatch.setattr(week5_app, "APP_SHA", "abc1234")
