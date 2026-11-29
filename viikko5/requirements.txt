@@ -1,0 +1,6 @@
+flask==3.0.3
+gunicorn==22.0.0
+pymysql==1.1.1
+requests==2.32.3
+pytest==8.3.3
+ruff==0.7.3
