@@ -1,0 +1,61 @@
+name: Week 5 CI/CD
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "viikko5/**"
+      - ".github/workflows/week5-cicd.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "viikko5/**"
+      - ".github/workflows/week5-cicd.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: viikko5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest
+
+      - name: Run tests
+        run: pytest -v
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.SERVER_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Copy viikko5 files to server
+        run: |
+          ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" "mkdir -p /tmp/week5-build"
+          scp -r viikko5/* "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:/tmp/week5-build/"
+
+      - name: Run remote deploy script
+        run: |
+          ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" "chmod +x /tmp/week5-build/deploy/deploy.sh && bash /tmp/week5-build/deploy/deploy.sh && rm -rf /tmp/week5-build"
