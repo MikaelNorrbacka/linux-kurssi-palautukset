@@ -3,30 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Week 5 LLM Chat</title>
+  <title>Week 5 Chat</title>
   <style>
-    body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
-    .msg { padding: 0.6rem 0.8rem; margin: 0.5rem 0; border-radius: 6px; }
-    .user { background: #e8f0fe; }
-    .assistant { background: #f1f3f4; }
-    form { display: flex; gap: 0.5rem; margin-top: 1rem; }
-    input { flex: 1; padding: 0.6rem; }
-    button { padding: 0.6rem 1rem; }
-    .meta { color: #555; font-size: 0.9rem; margin-bottom: 1rem; }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      min-height: 100%;
+      margin: 0;
+    }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: #2e1065;
+      background-image: url("https://c4.wallpaperflare.com/wallpaper/636/120/989/tux-penguins-linux-penguin-wallpaper-preview.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #1e1035;
+      line-height: 1.55;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(250, 245, 255, 0.92);
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid rgba(192, 132, 252, 0.75);
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 24px rgba(30, 16, 53, 0.25);
+    }
+    h1 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #2e1065;
+    }
+    h2 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #4c1d95;
+    }
+    p {
+      margin: 0.35rem 0;
+    }
+    .meta {
+      color: #581c87;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    a {
+      color: #7e22ce;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .msg {
+      padding: 0.6rem 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 8px;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+    }
+    .user {
+      background: #e9d5ff;
+      color: #1e1035;
+    }
+    .assistant {
+      background: #f3e8ff;
+      color: #1e1035;
+    }
+    form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    input {
+      flex: 1;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #c084fc;
+      background: #ffffff;
+      color: #1e1035;
+    }
+    button {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: none;
+      background: #7e22ce;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #6b21a8;
+    }
+    .footer-card {
+      text-align: center;
+      background: rgba(237, 233, 254, 0.94);
+      border-color: rgba(192, 132, 252, 0.85);
+    }
   </style>
 </head>
 <body>
-  <h1>Week 5 Local LLM Chat</h1>
-  <div class="meta">Commit: {{ sha }} | <a href="/viikko5/health">Health</a></div>
-  <div id="chat">
-    {% for m in messages %}
-      <div class="msg {{ m.role }}"><strong>{{ m.role }}:</strong> {{ m.content }}</div>
-    {% endfor %}
+  <div class="container">
+    <div class="card">
+      <h1>Week 5 Chat Assignment</h1>
+      <div class="meta">
+        Commit: {{ sha }} |
+        <a href="/viikko5/health">Health</a> |
+        <a href="/viikko5/docs">Docs</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="chat">
+        {% for m in messages %}
+          <div class="msg {{ m.role }}"><strong>{{ m.role }}:</strong> {{ m.content }}</div>
+        {% endfor %}
+      </div>
+      <form id="chat-form">
+        <input id="msg-input" type="text" placeholder="Write a message..." autocomplete="off" required>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Request path</h2>
+      <p>Nginx receives the request on the public web side and sends it to the Flask application. This happens when user opens this website or sends a chat message. What it comes to chat messages, Flask saves it to MariaDB and calls the Ollama to run it so it generates a reply, stores the assistant response in MariaDB and returns the response back to the browser.</p>
+    </div>
+
+    <div class="card">
+      <h2>CI and deployment</h2>
+      <p>GitHub Actions runs linting and automated tests before deployment and blocks deploys when a check fails. Once checks pass on main, the deploy job updates the code and restarts the week5 systemd service automatically.</p>
+    </div>
+
+    <div class="card">
+      <h2>Model</h2>
+      <p>I decided to choose qwen model in Ollama because the size keeps inference fast and light on the server.</p>
+    </div>
+
+    <div class="card">
+      <h2>Test results</h2>
+      <p>Test results was like a rollercoaster to me first but I finally managed to pass the test suite and linter after fixing the issues such as path/environment assumptions and formatting checks.</p>
+    </div>
+
+    <div class="card">
+      <h2>Server evidence</h2>
+      <p>This server is owned by the week5 systemd and it is active, the environment file has restricted permissions and it matches the latest main commit which is deployed by GitHub actions. I also managed to get multiple successful workflow runs while trying to get it work.</p>
+    </div>
+
+    <div class="card">
+      <h2>Lesson learned</h2>
+      <p>I got errors a few times while trying to get this to work, like getting the UI and template updates to show up, so I decided to check logs, fix the permissions, and restart the service. After that, it finally worked. The main lesson learned was to check logs and service state right away instead of guessing.</p>
+    </div>
+
+    <div class="card footer-card">
+      <p>GitHub: <a href="https://github.com/MikaelNorrbacka/linux-kurssi-palautukset" target="_blank" rel="noopener noreferrer">https://github.com/MikaelNorrbacka/linux-kurssi-palautukset</a></p>
+    </div>
   </div>
-  <form id="chat-form">
-    <input id="msg-input" type="text" placeholder="Write a message..." autocomplete="off" required>
-    <button type="submit">Send</button>
-  </form>
+
   <script>
     const form = document.getElementById("chat-form");
     const input = document.getElementById("msg-input");
