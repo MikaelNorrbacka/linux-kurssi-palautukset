@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 6 Linux Virtual Host</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #f1f5f9;
+      background-color: #090d16;
+      background-image:
+        linear-gradient(rgba(9, 13, 22, 0.68), rgba(9, 13, 22, 0.82)),
+        url("https://images6.alphacoders.com/892/thumb-1920-892634.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .card {
+      max-width: 780px;
+      width: 100%;
+      padding: 32px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      line-height: 1.65;
+    }
+    h1 {
+      font-size: 1.65rem;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .meta {
+      font-family: monospace;
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    h2 {
+      font-size: 1.05rem;
+      color: #7dd3fc;
+      margin: 16px 0 8px;
+    }
+    ul {
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      font-family: monospace;
+      font-size: 0.88em;
+      background: rgba(30, 41, 59, 0.9);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Week 6 Linux Virtual Host</h1>
+    <div class="meta">
+      Document Root: <code>/var/www/srv-https</code> | Config: <code>/etc/nginx/sites-available/tehtava-b</code> | IP: <code>195.148.31.207</code>
+    </div>
+
+    <h2>A Section</h2>
+    <ul>
+      <li><strong>Docker &amp; SearXNG:</strong> <code>searxng/searxng:latest</code> is running; screenshots (<code>docker ps</code> and <code>docker stats</code>) are in GitHub and under <a href="http://195.148.31.207/viikko6/">http://195.148.31.207/viikko6/</a>.</li>
+      <li><strong>Reverse proxy:</strong> SearXNG is available via <a href="http://195.148.31.207/salainenhakukone">http://195.148.31.207/salainenhakukone</a>.</li>
+    </ul>
+
+    <h2>B Section</h2>
+    <ul>
+      <li><strong>Uncovered Website:</strong> <a href="http://fip-195-148-31-207.kaj.poutavm.fi/">http://fip-195-148-31-207.kaj.poutavm.fi/</a></li>
+      <li><strong>Covered Website:</strong> <a href="https://srv052.dyn.oulu.net/">https://srv052.dyn.oulu.net/</a></li>
+      <li><strong>Two DNS names &amp; different websites:</strong> Separate virtual hosts and document roots (<code>/var/www/srv-https</code> for <code>srv052.dyn.oulu.net</code> and <code>/var/www/fip-http</code> for <a href="http://fip-195-148-31-207.kaj.poutavm.fi/">http://fip-195-148-31-207.kaj.poutavm.fi/</a>).</li>
+    </ul>
+
+    <h2>Repository</h2>
+    <ul>
+      <li><strong> GitHub repo:</strong> <a href="https://github.com/MikaelNorrbacka/linux-kurssi-palautukset">https://github.com/MikaelNorrbacka/linux-kurssi-palautukset</a></li>
+    </ul>
+  </div>
+</body>
+</html>
