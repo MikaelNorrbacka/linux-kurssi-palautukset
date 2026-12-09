@@ -1,0 +1,25 @@
+server {
+    listen 443 ssl;
+server_name srv052.dyn.oulu.net;
+ssl_certificate /etc/nginx/ssl/dyn.oulu.net/certs/dyn.oulu.net.pem;
+    ssl_certificate_key /etc/nginx/ssl/dyn.oulu.net/certs/dyn.oulu.net.key;
+
+    root /var/www/srv-https;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+server {
+    listen 80;
+    server_name fip-195-148-31-207.kaj.poutavm.fi;
+
+    root /var/www/fip-http;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
