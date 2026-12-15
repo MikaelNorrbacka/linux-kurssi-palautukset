@@ -1,4 +1,13 @@
-# Week 7 - AppArmor (Section A)
+# Week 7
+ALL SUBMISSION LINKS BELOW
+--------------------------
+Section A: http://fip-195-148-31-207.kaj.poutavm.fi/week7/
+Section B: WIP
+Section C: WIP
+Section D: WIP
+
+# SECTION A
+-----------
 
 Documentation and screenshots for Linux course Week 7 (AppArmor Section A).
 
