@@ -7,7 +7,6 @@ Section C: WIP
 Section D: WIP
 
 # SECTION A
------------
 
 Documentation and screenshots for Linux course Week 7 (AppArmor Section A).
 
